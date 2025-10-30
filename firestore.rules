@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read/write access to savedBills collection for demo purposes
+    // In a production app, you would want to restrict this to authenticated users
+    match /savedBills/{billId} {
+      allow read, write: if true;
+    }
+  }
+}
